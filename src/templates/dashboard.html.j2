@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jobtrack — {{ candidate_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b10;
+  --bg-elev:#12131a;
+  --bg-card:#181a24;
+  --line:#252836;
+  --ink:#eceef5;
+  --ink-dim:#8a8fa3;
+  --ink-faint:#555a6e;
+  --accent:#f7b538;
+  --p0:#ff3e5f;
+  --p1:#ffb43c;
+  --p2:#5eb3ff;
+  --p3:#4a4f63;
+  --offer:#3ae374;
+  --interview:#ff3e5f;
+  --assessment:#ffb43c;
+  --shortlist:#5eb3ff;
+  --outreach:#b58dff;
+  --passive:#4a4f63;
+  --rejected:#3d1820;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:32px 28px 80px;max-width:1400px;margin:0 auto}
+
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:48px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,5vw,68px);letter-spacing:-0.04em;line-height:0.9}
+.brand .dot{color:var(--accent)}
+.meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-dim);text-align:right;line-height:1.6}
+.meta .count{color:var(--ink);font-weight:600}
+
+.section{margin-bottom:56px}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:20px}
+.section-head h2{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;letter-spacing:-0.02em;text-transform:uppercase}
+.section-head .hint{color:var(--ink-faint);font-size:12px;font-family:'JetBrains Mono',monospace}
+
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.grid.action{grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:20px}
+
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px 22px;
+  position:relative;
+  transition:transform 0.15s, border-color 0.15s;
+}
+.card:hover{transform:translateY(-2px);border-color:#3b3f52}
+
+.card.p0{border-color:rgba(255,62,95,0.45);box-shadow:0 0 0 1px rgba(255,62,95,0.25), 0 0 40px -10px rgba(255,62,95,0.4)}
+.card.p0:hover{border-color:var(--p0);box-shadow:0 0 0 1px var(--p0), 0 0 60px -10px rgba(255,62,95,0.55)}
+.card.p1{border-color:rgba(255,180,60,0.35)}
+.card.p2{border-color:rgba(94,179,255,0.25)}
+.card.rejected{opacity:0.55;border-color:var(--rejected)}
+
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:10px}
+.company{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.015em;line-height:1.15}
+.unit{color:var(--ink-dim);font-size:12px;font-family:'JetBrains Mono',monospace;margin-top:2px}
+
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:999px;
+  border:1px solid currentColor;
+  white-space:nowrap;
+}
+.pill.p0{color:var(--p0)}
+.pill.p1{color:var(--p1)}
+.pill.p2{color:var(--p2)}
+.pill.p3{color:var(--p3)}
+.pill.stage-OFFER{color:var(--offer)}
+.pill.stage-INTERVIEW_SCHEDULED,.pill.stage-INTERVIEW_DONE{color:var(--interview)}
+.pill.stage-ASSESSMENT{color:var(--assessment)}
+.pill.stage-SHORTLIST{color:var(--shortlist)}
+.pill.stage-OUTREACH{color:var(--outreach)}
+.pill.stage-PASSIVE,.pill.stage-GHOSTED{color:var(--passive)}
+.pill.stage-REJECTED{color:#ff6380}
+
+.role{color:var(--ink);font-size:14px;margin:12px 0 10px;font-weight:500}
+.role .via{color:var(--ink-dim);font-weight:400;font-size:12px}
+
+.action-row{
+  background:rgba(255,62,95,0.07);
+  border-left:3px solid var(--p0);
+  padding:12px 14px;
+  border-radius:4px;
+  margin:12px 0;
+  font-size:13px;
+  color:var(--ink);
+  line-height:1.5;
+}
+.card.p1 .action-row{background:rgba(255,180,60,0.06);border-left-color:var(--p1)}
+.card.p2 .action-row{background:rgba(94,179,255,0.05);border-left-color:var(--p2)}
+.card.rejected .action-row{background:rgba(255,255,255,0.02);border-left-color:var(--p3)}
+
+.due{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim);margin-top:6px}
+.due strong{color:var(--p0)}
+
+.notes{color:var(--ink-dim);font-size:12px;line-height:1.55;margin-top:10px;white-space:pre-line}
+
+.source{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim)}
+.source .who{color:var(--ink)}
+.source a{color:var(--accent);text-decoration:none}
+.source a:hover{text-decoration:underline}
+
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  color:var(--ink-dim);
+  text-decoration:none;
+  border:1px solid var(--line);
+  padding:3px 8px;
+  border-radius:6px;
+  transition:all 0.15s;
+}
+.links a:hover{color:var(--accent);border-color:var(--accent)}
+.links a.prep{color:var(--accent);border-color:rgba(247,181,56,0.5);background:rgba(247,181,56,0.08);font-weight:600}
+.links a.prep:hover{background:rgba(247,181,56,0.18)}
+
+details.closed-section{margin-top:12px}
+details.closed-section summary{cursor:pointer;color:var(--ink-dim);font-family:'JetBrains Mono',monospace;font-size:12px;margin-bottom:16px}
+details.closed-section summary:hover{color:var(--ink)}
+
+@media (max-width:640px){
+  body{padding:20px 16px 60px}
+  header{flex-direction:column;align-items:flex-start;gap:12px}
+  .meta{text-align:left}
+  .grid.action,.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">jobtrack<span class="dot">.</span></div>
+    <div style="color:var(--ink-dim);font-size:13px;margin-top:6px;font-family:'JetBrains Mono',monospace">{{ candidate_email }} — hand-verified pipeline</div>
+  </div>
+  <div class="meta">
+    <div class="count">{{ total }} threads</div>
+    <div>generated {{ now }}</div>
+  </div>
+</header>
+
+{% macro card(t) %}
+<article class="card {{ t.priority|lower }}{% if t.stage == 'REJECTED' %} rejected{% endif %}">
+  <div class="card-head">
+    <div>
+      <div class="company">{{ t.company }}</div>
+      {% if t.unit %}<div class="unit">{{ t.unit }}</div>{% endif %}
+    </div>
+    <div class="pills">
+      <span class="pill {{ t.priority|lower }}">{{ t.priority }}</span>
+      <span class="pill stage-{{ t.stage }}">{{ t.stage|replace('_',' ') }}</span>
+    </div>
+  </div>
+
+  {% if t.role %}<div class="role">{{ t.role }}{% if t.source_name %} <span class="via">· via {{ t.source_name }}</span>{% endif %}</div>{% endif %}
+
+  {% if t.next_action and t.stage != 'REJECTED' and t.stage != 'PASSIVE' %}
+    <div class="action-row">
+      <strong>Next:</strong> {{ t.next_action }}
+      {% if t.next_due %}<div class="due">due <strong>{{ t.next_due }}</strong></div>{% endif %}
+    </div>
+  {% endif %}
+
+  {% if t.notes %}<div class="notes">{{ t.notes|trim }}</div>{% endif %}
+
+  {% if t.links or t.prep_file %}
+  <div class="links">
+    {% if t.prep_file %}<a href="{{ t.prep_file }}" target="_blank" class="prep">▶ prep</a>{% endif %}
+    {% for l in t.links %}<a href="{{ l.url }}" target="_blank">{{ l.label }} ↗</a>{% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="source">
+    <div>
+      <span class="who">{{ t.source_name or '—' }}</span>
+      {% if t.source_email %}<span> · {{ t.source_email }}</span>{% endif %}
+    </div>
+    <div>
+      {{ t.first_contact or '' }}{% if t.last_activity and t.last_activity != t.first_contact %} → {{ t.last_activity }}{% endif %}
+    </div>
+  </div>
+</article>
+{% endmacro %}
+
+{% if pending_drafts %}
+<section class="section">
+  <div class="section-head">
+    <h2>📝 Pending drafts</h2>
+    <span class="hint">{{ pending_drafts|length }} draft(s) in Gmail — review + send</span>
+  </div>
+  <div class="review-list">
+    {% for d in pending_drafts %}
+    <a class="review-row" href="{{ d.url }}" target="_blank">
+      <div class="review-head">
+        <span class="review-sender">to {{ d.sender }}</span>
+        <span class="review-date">{{ d.at[:16] }}</span>
+      </div>
+      <div class="review-subject">{{ d.subject }}</div>
+      <div class="review-why">Draft generated by autopilot — open thread in Gmail, review, send.</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if stale %}
+<section class="section">
+  <div class="section-head">
+    <h2>⏱ Stale</h2>
+    <span class="hint">{{ stale|length }} active thread(s) silent 5+ days — consider nudging</span>
+  </div>
+  <div class="grid">
+    {% for t in stale %}{{ card(t) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if buckets.action %}
+<section class="section">
+  <div class="section-head">
+    <h2>⚠ Action required</h2>
+    <span class="hint">P0 · today / this week</span>
+  </div>
+  <div class="grid action">
+    {% for t in buckets.action %}{{ card(t) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if buckets.active %}
+<section class="section">
+  <div class="section-head">
+    <h2>Active pipeline</h2>
+    <span class="hint">P1 · P2</span>
+  </div>
+  <div class="grid">
+    {% for t in buckets.active %}{{ card(t) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if buckets.passive %}
+<section class="section">
+  <div class="section-head">
+    <h2>Passive</h2>
+    <span class="hint">candidate DB · no active role</span>
+  </div>
+  <div class="grid">
+    {% for t in buckets.passive %}{{ card(t) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if buckets.closed %}
+<details class="closed-section">
+  <summary>closed ({{ buckets.closed|length }}) — rejections & ghosted</summary>
+  <div class="grid">
+    {% for t in buckets.closed %}{{ card(t) }}{% endfor %}
+  </div>
+</details>
+{% endif %}
+
+{% if needs_review %}
+<section class="section" style="margin-top:56px">
+  <div class="section-head">
+    <h2>Needs review</h2>
+    <span class="hint">{{ needs_review|length }} thread(s) — classifier unsure; click to triage in Gmail</span>
+  </div>
+  <div class="review-list">
+    {% for r in needs_review %}
+    <a class="review-row" href="{{ r.url }}" target="_blank">
+      <div class="review-head">
+        <span class="review-sender">{{ r.sender }}</span>
+        <span class="review-date">{{ r.last_message_at }}</span>
+      </div>
+      <div class="review-subject">{{ r.subject }}</div>
+      <div class="review-snippet">{{ r.snippet }}</div>
+      {% if r.rationale %}<div class="review-why">why unsure: {{ r.rationale }}</div>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<style>
+.review-list{display:flex;flex-direction:column;gap:8px}
+.review-row{display:block;background:var(--bg-elev);border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;color:var(--ink);transition:all 0.15s}
+.review-row:hover{border-color:var(--accent);background:#181a24}
+.review-head{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim);margin-bottom:4px}
+.review-subject{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:15px;margin-bottom:4px}
+.review-snippet{color:var(--ink-dim);font-size:13px;line-height:1.5}
+.review-why{color:var(--ink-faint);font-size:11px;font-family:'JetBrains Mono',monospace;margin-top:6px}
+</style>
+{% endif %}
+
+</body>
+</html>

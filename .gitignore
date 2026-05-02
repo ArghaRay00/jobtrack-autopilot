@@ -1,0 +1,13 @@
+.venv/
+secrets/
+jobtrack.db
+jobtrack.db-*
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Personal pipeline + prep docs — public repo ships only the example/ siblings
+seed/threads.yaml
+prep/*.md
+!prep/_example/

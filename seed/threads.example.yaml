@@ -1,0 +1,59 @@
+# Hand-curated job pipeline. Always wins over autopilot classification.
+# Copy to seed/threads.yaml (gitignored) and replace with your real entries.
+#
+# Priority: P0=today/tomorrow, P1=this week, P2=track, P3=passive/DB-only
+# Stage: OUTREACH | SHORTLIST | ASSESSMENT | INTERVIEW_SCHEDULED | INTERVIEW_DONE | OFFER | REJECTED | GHOSTED | PASSIVE
+#
+# Leave/travel windows live in config.yaml under leave_blocks/travel_days,
+# not here — keep this file purely about pipeline state.
+
+threads:
+  # Active interview, awaiting reschedule confirmation.
+  - id: example_corp_backend
+    company: Example Corp
+    unit: Platform
+    role: Senior Backend Engineer
+    priority: P0
+    stage: INTERVIEW_SCHEDULED
+    source_name: Recruiting Agency
+    source_email: recruiter@example-agency.com
+    source_type: agency           # ats | agency | inhouse | referral
+    first_contact: 2099-01-10
+    last_activity: 2099-01-15
+    next_action: "Awaiting confirmation on the proposed reschedule slot."
+    next_due: 2099-01-20
+    prep_file: prep/example_corp_prep.html      # optional; rendered from prep/*.md
+    notes: |
+      Multi-line notes survive verbatim into the dashboard card.
+      Useful for stack/comp/notice details captured by phone.
+    links:
+      - label: Initial JD
+        gmail_id: 18a4f7c0d1234567       # Gmail thread ID — system uses this to dedupe vs autopilot
+
+  # In-flight assessment with a deadline.
+  - id: another_co_assessment
+    company: Another Co
+    role: Senior Full Stack
+    priority: P1
+    stage: ASSESSMENT
+    source_name: In-house recruiter
+    source_email: hiring@another.co
+    source_type: inhouse
+    first_contact: 2099-01-05
+    last_activity: 2099-01-12
+    next_action: "Assessment due 18 Jan — Mettl, React + system design."
+    next_due: 2099-01-18
+    links:
+      - label: Assessment invite
+        gmail_id: 18b9d4e2c8765432
+
+  # Closed-out / rejected — kept for reference.
+  - id: passed_co
+    company: Passed Co
+    role: Engineering Manager
+    priority: P3
+    stage: REJECTED
+    source_name: Their recruiter
+    first_contact: 2098-12-01
+    last_activity: 2099-01-08
+    notes: "Bar mismatch on platform-eng leadership scope."

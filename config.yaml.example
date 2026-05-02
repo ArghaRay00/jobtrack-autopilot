@@ -1,0 +1,82 @@
+# jobtrack — personal config
+#
+# Copy to secrets/config.yaml and fill in your own values.
+# secrets/ is gitignored. NEVER commit your real config.
+#
+# All fields below are required unless marked optional.
+
+candidate:
+  email: you@example.com           # Gmail account jobtrack monitors
+  name: Your Name                  # Used in dashboard, prep docs, drafts
+  github: yourhandle               # GitHub handle (used in deploy docs only)
+  signature_phone: ""              # Optional — used in prep templates
+  linkedin: ""                     # Optional — used in prep templates
+  domain: ""                       # Optional — your personal site
+
+# Candidate profile fed to the JD-fit scorer (src/score.py)
+profile:
+  experience_years: 4
+  current_role: "Senior Software Engineer"
+  target_roles: "Senior / Lead Full Stack roles"
+  comp_target: "competitive"        # e.g. "₹30 LPA+", "$120k+", "negotiable"
+  location: "Remote / Hybrid"
+  core_stack:
+    - "Your primary language"
+    - "Your framework"
+  apis_patterns: "REST, microservices"
+  cloud: "AWS or Azure or GCP basics"
+  databases: "PostgreSQL, Redis"
+  domains: "Whatever domains you've worked in"
+  infra: "Docker, CI/CD"
+
+# Background facts the prep-doc generator (src/prep_gen.py) uses to ground STAR stories.
+# Do NOT include anything you wouldn't want in a public log; this gets sent to Anthropic.
+work_history:
+  - "Current role: brief description of what you built / led"
+  - "Prior roles, briefly"
+side_projects:
+  - "Project — one-line summary"
+
+# Voice rules used by the draft generator (src/draft.py) and prep gen (src/prep_gen.py).
+voice:
+  # Multi-line block describing how reply emails should sound in YOUR voice.
+  email_style: |
+    - Short and direct. 2-4 lines + sign-off.
+    - Humble, no effusive language. No "dear sir/madam".
+    - First-person singular. No emojis. No AI attribution.
+    - Sign off with "Regards," and let the Gmail signature carry name/contact.
+  # Real sample replies you've sent — Haiku uses these as reference for tone matching.
+  email_samples:
+    - "Hi <name>, As discussed, please process my profile. Regards, <you>"
+  # Style notes for auto-generated prep docs.
+  prep_doc_style: |
+    Dense, practical, no fluff. Open with what the test/interview is in 1 line.
+    Then: stack to revise, likely focus areas, STAR stories, gaps to flag, 30-min cram plan.
+    Be honest about gaps.
+  # Current employer to omit from drafted reply bodies (good practice — recruiter already knows).
+  current_employer_to_omit: ""
+  # Generic reason to give when asking to reschedule.
+  generic_reschedule_reason: "prior commitment"
+
+# Date windows the system must NEVER propose for interviews/assessments.
+# Add as many as you need; cleared automatically once the end date passes.
+leave_blocks:
+  - start: "2099-01-01"             # YYYY-MM-DD
+    end: "2099-01-07"
+    reason: "example — replace with real leave dates"
+travel_days: []                     # Single days to avoid; format: ["YYYY-MM-DD", ...]
+
+# Infra references used in deploy scripts and the dashboard CF Access policy.
+infra:
+  dashboard_domain: "jobs.example.com"
+  vps_user: "ubuntu"
+  vps_ssh_alias: "vps"
+  vps_app_path: "/home/ubuntu/infra/apps/jobtrack/"
+  # Optional: external knowledge-base sync (jobtrack writes pipeline.md/stale.md/closed.md
+  # to this path and `git push`es). Set enabled: false to disable entirely.
+  knowledge_sync:
+    enabled: false
+    path: ""                        # absolute path to a git repo
+    pipeline_subdir: "pipeline"
+  # Cosmetic — label shown in Telegram alerts. Doesn't affect routing (token comes from env).
+  telegram_bot_label: "@your_bot"
